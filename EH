@@ -1,0 +1,421 @@
+KALI LINUX / ETHICAL HACKING LAB
+PRACTICAL RECORD
+15 Experiments – Aim, Procedure and Output
+Note: The outputs below are illustrative sample outputs. Actual IP addresses, dates, uptime, scan results, downloaded files and discovered information may differ depending on the lab environment. Perform scanning and password-testing activities only on systems you own or are explicitly authorized to test.
+
+
+EXPERIMENT 1
+Execution of rm, users and tree Commands
+Aim
+To execute and display the results of the rm, users and tree commands in Kali Linux.
+Procedure
+1. Open Kali Linux and launch the Terminal.
+2. Create sample files: touch sample1.txt; ls; touch sample2.txt; ls; touch sample3.txt; ls; touch sample4.txt; ls; touch sample5.txt; ls.
+3. Remove the fifth file using: rm sample5.txt
+4. Display the logged-in users using: users
+5. Display the current directory structure using: tree
+6. Create a directory and files: mkdir EH; cd EH; touch file1.txt; tree.
+7. Create a subdirectory and files: mkdir Unit1; cd Unit1; touch topic1.txt topic2.txt topic3.txt topic4.txt topic5.txt; tree.
+Output
+$ ls
+sample1.txt  sample2.txt  sample3.txt  sample4.txt  sample5.txt
+$ rm sample5.txt
+$ ls
+sample1.txt  sample2.txt  sample3.txt  sample4.txt
+$ users
+kali
+$ tree
+.
+└── EH
+    ├── file1.txt
+    └── Unit1
+        ├── topic1.txt
+        ├── topic2.txt
+        ├── topic3.txt
+        ├── topic4.txt
+        └── topic5.txt
+(Displayed tree depends on the current working directory.)
+
+
+EXPERIMENT 2
+Execution of less, more and vi Commands
+Aim
+To execute and display the results of the less, more and vi commands in Kali Linux.
+Procedure
+1. Open Kali Linux and launch the Terminal.
+2. Create the file using: touch EH.txt
+3. Open it with nano: nano EH.txt. Enter these lines: Unit 1 topics; Introduction to Ethical Hacking; Types of Hackers and Their Roles; Ethics of Ethical Hacking; Ethical Hacking and the Legal System; Proper and Responsible Disclosure.
+4. Save using Ctrl+O, press Enter, and exit using Ctrl+X.
+5. Display the file page by page using: more EH.txt
+6. Display the file using: less EH.txt. Press q to quit.
+7. Open the file using: vi EH.txt. Press i and insert 'Welcome to Ethical Hacking' before 'Unit 1 topics'. Press Esc, type :wq and press Enter.
+Output
+$ more EH.txt
+Unit 1 topics
+Introduction to Ethical Hacking
+Types of Hackers and Their Roles
+Ethics of Ethical Hacking
+Ethical Hacking and the Legal System
+Proper and Responsible Disclosure
+$ less EH.txt
+[The same file content is displayed; press q to quit.]
+$ vi EH.txt
+Welcome to Ethical Hacking
+Unit 1 topics
+...
+[File saved and editor closed using :wq.]
+
+
+EXPERIMENT 3
+Execution of tree, head and tail Commands
+Aim
+To execute and display the results of the tree, head and tail commands in Kali Linux.
+Procedure
+1. Open Kali Linux and launch the Terminal.
+2. Create the directory structure: mkdir EH; cd EH; mkdir Topic1; cd Topic1.
+3. Create the file: touch unit1overview.txt. Run tree to display the structure.
+4. Open the file using nano unit1overview.txt and enter: Introduction to Ethical Hacking; Types of Hackers and Their Roles; Ethics of Ethical Hacking; Ethical Hacking and the Legal System; Proper and Responsible Disclosure.
+5. Save using Ctrl+O, Enter, and Ctrl+X.
+6. Run head -2 unit1overview.txt to display the first two lines.
+7. Run head -4 unit1overview.txt to display the first four lines.
+8. Run tail -2 unit1overview.txt to display the last two lines.
+9. Run tail -4 unit1overview.txt to display the last four lines.
+Output
+$ tree
+.
+└── unit1overview.txt
+$ head -2 unit1overview.txt
+Introduction to Ethical Hacking
+Types of Hackers and Their Roles
+$ head -4 unit1overview.txt
+Introduction to Ethical Hacking
+Types of Hackers and Their Roles
+Ethics of Ethical Hacking
+Ethical Hacking and the Legal System
+$ tail -2 unit1overview.txt
+Ethical Hacking and the Legal System
+Proper and Responsible Disclosure
+$ tail -4 unit1overview.txt
+Types of Hackers and Their Roles
+Ethics of Ethical Hacking
+Ethical Hacking and the Legal System
+Proper and Responsible Disclosure
+
+
+EXPERIMENT 4
+Execution of ls, cat and mkdir Commands
+Aim
+To execute and display the results of the ls, cat and mkdir commands in Kali Linux.
+Procedure
+1. Open Kali Linux and launch the Terminal.
+2. Create directories: mkdir EH; cd EH; mkdir Topic1; cd Topic1.
+3. Create a file: touch unit1overview.txt. Run tree and ls to display the directory contents.
+4. Create another file: touch Syllabus.txt; nano Syllabus.txt.
+5. Enter: Unit 1 topics; Introduction to Ethical Hacking; Types of Hackers and Their Roles; Ethics of Ethical Hacking; Ethical Hacking and the Legal System; Proper and Responsible Disclosure.
+6. Save using Ctrl+O, Enter, and Ctrl+X.
+7. Display the file content using: cat Syllabus.txt.
+Output
+$ tree
+.
+├── Syllabus.txt
+└── unit1overview.txt
+$ ls
+Syllabus.txt  unit1overview.txt
+$ cat Syllabus.txt
+Unit 1 topics
+Introduction to Ethical Hacking
+Types of Hackers and Their Roles
+Ethics of Ethical Hacking
+Ethical Hacking and the Legal System
+Proper and Responsible Disclosure
+
+
+EXPERIMENT 5
+Execution of uptime, date and mv Commands
+Aim
+To execute and display the results of the uptime, date and mv commands in Kali Linux.
+Procedure
+1. Open Kali Linux and launch the Terminal.
+2. Run uptime to display how long the system has been running.
+3. Run date to display the current system date and time.
+4. Create a file using: touch EH.txt
+5. Run ls to verify that EH.txt exists.
+6. Rename the file using: mv EH.txt EHacking.txt
+7. Run ls again to verify the new filename.
+Output
+$ uptime
+18:30:00 up 2 days,  3:12,  1 user,  load average: 0.10, 0.08, 0.05
+$ date
+Wed Dec  2 18:30:00 IST 2026
+$ touch EH.txt
+$ mv EH.txt EHacking.txt
+$ ls
+EHacking.txt
+(Your actual uptime and date will be different.)
+
+
+EXPERIMENT 6
+Execution of touch, pwd and wget Commands
+Aim
+To execute and display the results of the touch, pwd and wget commands.
+Procedure
+1. Open the Cloud Shell Editor or a Linux terminal.
+2. Create an empty file using: touch EH.txt
+3. Run ls to verify that the file was created.
+4. Run pwd to display the present working directory.
+5. Run wget followed by a valid, downloadable URL, for example: wget https://example.com/.
+6. Run ls to check the downloaded file. The downloaded filename depends on the URL.
+Output
+$ touch EH.txt
+$ ls
+EH.txt
+$ pwd
+/home/user
+$ wget https://example.com/
+-- Downloading example.com page --
+Saving to: 'index.html'
+[index.html saved]
+$ ls
+EH.txt  index.html
+(The URL in the practical instructions must be replaced with a valid download link.)
+
+
+EXPERIMENT 7
+Execution of cd, cp and ls Commands
+Aim
+To execute and display the results of the cd, cp and ls commands.
+Procedure
+1. Open the Cloud Shell Editor or a Linux terminal.
+2. Create a directory: mkdir EH
+3. Move into it: cd EH
+4. Create a file with content: echo "Welcome to EH" > EH.txt
+5. Display the content: cat EH.txt
+6. Copy the file: cp EH.txt Professornote.txt
+7. Display the copied file: cat Professornote.txt
+8. List the files: ls
+Output
+$ cat EH.txt
+Welcome to EH
+$ cp EH.txt Professornote.txt
+$ cat Professornote.txt
+Welcome to EH
+$ ls
+EH.txt  Professornote.txt
+
+
+EXPERIMENT 8
+Nmap Service Version, Aggressive Scan and OS Detection
+Aim
+To perform Nmap service-version detection, an aggressive scan and operating-system detection.
+Procedure
+1. Open the Cloud Shell Editor or an authorized Kali/Linux lab terminal.
+2. Update package information: sudo apt update
+3. Install Nmap: sudo apt install nmap -y
+4. Check the installed version: nmap --version
+5. Detect service versions on the authorized lab target: nmap -sV scanme.nmap.org
+6. Perform an aggressive scan on the same authorized target: nmap -A scanme.nmap.org
+7. Attempt operating-system detection: sudo nmap -O scanme.nmap.org.
+Output
+$ nmap --version
+Nmap version 7.x
+$ nmap -sV scanme.nmap.org
+Starting Nmap ...
+PORT    STATE SERVICE VERSION
+22/tcp  open  ssh     [version may vary]
+80/tcp  open  http    [version may vary]
+Nmap done: 1 IP address scanned
+$ nmap -A scanme.nmap.org
+[Service, script and traceroute details are displayed.]
+$ sudo nmap -O scanme.nmap.org
+[OS detection results are displayed if sufficient responses are received.]
+Note: Scan results vary and some detections may be inconclusive.
+
+
+EXPERIMENT 9
+Nmap Timing and Performance: Polite and Normal Timing
+Aim
+To execute Nmap scans using the polite (-T2) and normal (-T3) timing templates.
+Procedure
+1. Open the Cloud Shell Editor or an authorized Kali/Linux lab terminal.
+2. Update packages: sudo apt update
+3. Install Nmap: sudo apt install nmap -y
+4. Check Nmap: nmap --version
+5. Run a polite timing scan against the authorized lab target: nmap -T2 scanme.nmap.org
+6. Run a normal timing scan against the authorized lab target: nmap -T3 scanme.nmap.org.
+Output
+$ nmap -T2 scanme.nmap.org
+Starting Nmap ...
+[Scan progress and discovered port states are displayed.]
+Nmap done: 1 IP address scanned
+$ nmap -T3 scanme.nmap.org
+Starting Nmap ...
+[Scan progress and discovered port states are displayed.]
+Nmap done: 1 IP address scanned
+-T2 is slower and less intrusive than the normal -T3 timing template.
+
+
+EXPERIMENT 10
+Execution of free and sort Commands
+Aim
+To execute and display the results of the free and sort commands in Linux.
+Procedure
+1. Open the Cloud Shell Editor or a Linux terminal.
+2. Run free to display memory usage in the default units.
+3. Run free -m to display memory usage in megabytes.
+4. Create a text file: echo -e "Ravi\nAnitha\nKumar\nBala\nDivya" > names.txt
+5. Display the original contents: cat names.txt
+6. Sort the names alphabetically: sort names.txt.
+Output
+$ free
+              total        used        free
+Mem:        4000000     1200000     1800000
+Swap:       1000000           0     1000000
+$ free -m
+              total  used  free
+Mem:           3906  1171  1757
+$ cat names.txt
+Ravi
+Anitha
+Kumar
+Bala
+Divya
+$ sort names.txt
+Anitha
+Bala
+Divya
+Kumar
+Ravi
+(Memory values are illustrative.)
+
+
+EXPERIMENT 11
+Nmap Timing: Aggressive Speed and Insane Speed Scans
+Aim
+To execute Nmap aggressive speed (-T4) and insane speed (-T5) scans against the lab machine's own IP address.
+Procedure
+1. Open the Cloud Shell Editor.
+2. Update package information: sudo apt update
+3. Install Nmap: sudo apt install nmap -y
+4. Check the version: nmap --version
+5. Display network interfaces and IPv4 addresses: ip addr
+6. Identify the IPv4 address (inet) assigned to the intended lab interface. Use only an address belonging to your own lab machine.
+7. Run the aggressive timing scan: nmap -T4 YOUR_LAB_IP_ADDRESS
+8. Run the insane timing scan: nmap -T5 YOUR_LAB_IP_ADDRESS
+9. Capture a screenshot of the results.
+Output
+$ nmap -T4 192.0.2.10
+Starting Nmap ...
+[Port states for the lab host are displayed.]
+Nmap done: 1 IP address scanned
+$ nmap -T5 192.0.2.10
+Starting Nmap ...
+[Port states for the lab host are displayed.]
+Nmap done: 1 IP address scanned
+Replace 192.0.2.10 with your own lab IP. T5 is very fast and may miss results on slow or unreliable networks.
+
+
+EXPERIMENT 12
+Port Scanning Tools: Netcat and RustScan
+Aim
+To perform basic port checks using Netcat and scan ports using RustScan on the user's own lab machine.
+Procedure
+1. Open the Cloud Shell Editor.
+2. Update packages: sudo apt update
+3. Install Netcat: sudo apt install netcat-openbsd -y
+4. Display Netcat help: nc -h
+5. Run ip addr and identify the IPv4 address under the eth0 interface.
+6. Check the listed ports on your own lab host: nc -zv YOUR_LAB_IP 22; nc -zv YOUR_LAB_IP 52; nc -zv YOUR_LAB_IP 80; nc -zv YOUR_LAB_IP 900; nc -zv YOUR_LAB_IP 981.
+7. Check Docker availability: docker --version
+8. Download the RustScan image: docker pull rustscan/rustscan:latest
+9. Check RustScan version: docker run --rm rustscan/rustscan:latest --version
+10. Display the eth0 IPv4 address: ip -4 addr show eth0
+11. Run RustScan against your own lab host: docker run --rm rustscan/rustscan:latest -a YOUR_LAB_IP
+12. Capture a screenshot of the results.
+Output
+$ nc -zv 192.0.2.10 22
+Connection to 192.0.2.10 22 port [tcp/ssh] succeeded!
+$ nc -zv 192.0.2.10 80
+nc: connect to 192.0.2.10 port 80 (tcp) failed: Connection refused
+$ docker run --rm rustscan/rustscan:latest --version
+RustScan version ...
+$ docker run --rm rustscan/rustscan:latest -a 192.0.2.10
+Open 192.0.2.10:22
+(These are illustrative only. Replace the example IP with your own lab IP; results depend on listening services and firewall rules.)
+
+
+EXPERIMENT 13
+Host Discovery Using Nmap
+Aim
+To discover active hosts on the authorized lab network using Nmap host discovery.
+Procedure
+1. Open the Cloud Shell Editor.
+2. Update package information: sudo apt update
+3. Install Nmap: sudo apt install nmap -y
+4. Display the IPv4 address of eth0: ip -4 addr show eth0
+5. Identify your own lab IP address and determine the appropriate authorized target or network range.
+6. Run host discovery using: nmap -sn YOUR_AUTHORIZED_TARGET
+7. Wait for the scan to complete and press Enter occasionally if required by the lab interface to refresh progress.
+8. Capture a screenshot of the results.
+Output
+$ nmap -sn 192.0.2.10
+Starting Nmap ...
+Nmap scan report for 192.0.2.10
+Host is up (0.00Xs latency).
+Nmap done: 1 IP address (1 host up) scanned
+Use your own authorized lab IP or network range. A single-host scan may complete much faster than a network-range scan.
+
+
+EXPERIMENT 14
+Password Testing Using Hydra (Local SSH Lab)
+Aim
+To demonstrate password testing with Hydra against a deliberately configured local SSH test account.
+Procedure
+1. Open the Cloud Shell Editor in your own isolated lab environment.
+2. Update packages and install the SSH server: sudo apt update; sudo apt install openssh-server -y
+3. Create a test account: sudo useradd testuser
+4. Set the lab password: echo "testuser:password123" | sudo chpasswd
+5. Unlock the test account: sudo passwd -u testuser
+6. Back up the SSH configuration: sudo cp /etc/ssh/sshd_config /etc/ssh/sshd_config_lab
+7. Append the lab-only SSH settings shown in the supplied instructions: Port 2222, PasswordAuthentication yes, PubkeyAuthentication no, PermitRootLogin no, UsePAM yes, and the listed host-key paths.
+8. Start the lab SSH daemon: sudo /usr/sbin/sshd -f /etc/ssh/sshd_config_lab
+9. Verify the listener: ss -tlnp | grep 2222
+10. Test the local login: ssh -p 2222 testuser@127.0.0.1. Enter password123 (typed characters may not appear), then run exit.
+11. Create the supplied test wordlist: echo -e "123456\nletmein\npassword123\nadmin\nqwerty" > ~/mywords.txt
+12. Run Hydra only against the local test service: hydra -l testuser -P ~/mywords.txt -t 4 -s 2222 ssh://127.0.0.1
+13. Capture a screenshot. Do not use this procedure against third-party systems.
+Output
+$ ss -tlnp | grep 2222
+LISTEN 0  ...  0.0.0.0:2222  ...
+$ hydra -l testuser -P ~/mywords.txt -t 4 -s 2222 ssh://127.0.0.1
+[ATTEMPT] ... login "testuser" ...
+[2222][ssh] host: 127.0.0.1   login: testuser   password: password123
+1 of 1 target successfully completed
+The exact output depends on SSH configuration, Hydra version and lab environment.
+
+
+EXPERIMENT 15
+Information Gathering Using theHarvester
+Aim
+To gather publicly available domain information using theHarvester and the crt.sh and certspotter data sources.
+Procedure
+1. Open the Cloud Shell Editor.
+2. Move to the home directory: cd ~
+3. Remove any previous local clone: rm -rf ~/theHarvester
+4. Clone the project repository: git clone https://github.com/laramies/theHarvester.git
+5. Move into the project directory: cd ~/theHarvester
+6. Install uv using the supplied installer: curl -LsSf https://astral.sh/uv/install.sh | sh
+7. Load the uv environment: source "$HOME/.local/bin/env"
+8. Check uv: uv --version
+9. Install project dependencies: uv sync
+10. Display command help: uv run theHarvester -h
+11. Run the domain lookup: uv run theHarvester -d saveetha.com -b crtsh,certspotter
+12. Capture a screenshot of the final command's results.
+Output
+$ uv run theHarvester -d saveetha.com -b crtsh,certspotter
+[*] Target: saveetha.com
+[*] Searching crt.sh
+[*] Searching certspotter
+[*] Results:
+    [Discovered subdomains and certificate-related records may be listed]
+[+] Search completed
+Results depend on provider availability, rate limits and current public certificate data. Only collect and use information lawfully.
