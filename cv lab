@@ -1,0 +1,693 @@
+1. Basic Image Handling – Grayscale Conversion
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+ 
+
+cv2.imshow('Original Image', image)
+
+cv2.imshow('Grayscale Image', gray)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+2. Gaussian Blur
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+blur = cv2.GaussianBlur(image, (5, 5), 10)
+
+ 
+
+cv2.imshow('Original Image', image)
+
+cv2.imshow('Gaussian Blur', blur)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+3. Edge Detection Using Canny
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+ 
+
+edges = cv2.Canny(gray, 100, 200)
+
+ 
+
+cv2.imshow('Canny Edge Detection', edges)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+4. Image Dilation
+
+import cv2
+
+import numpy as np
+
+ 
+
+image = cv2.imread('Picture1.png', 0)
+
+kernel = np.ones((5, 5), np.uint8)
+
+ 
+
+dilation = cv2.dilate(image, kernel, iterations=1)
+
+ 
+
+cv2.imshow('Original Image', image)
+
+cv2.imshow('Dilation', dilation)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+5. Image Erosion
+
+import cv2
+
+import numpy as np
+
+ 
+
+image = cv2.imread('Picture1.png', 0)
+
+kernel = np.ones((5, 5), np.uint8)
+
+ 
+
+erosion = cv2.erode(image, kernel, iterations=1)
+
+ 
+
+cv2.imshow('Original Image', image)
+
+cv2.imshow('Erosion', erosion)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+6. Video Processing in Slow and Fast Motion
+
+import cv2
+
+ 
+
+cap = cv2.VideoCapture('video.mp4')
+
+ 
+
+while cap.isOpened():
+
+    ret, frame = cap.read()
+
+ 
+
+    if not ret:
+
+        break
+
+ 
+
+    cv2.imshow('Video', frame)
+
+ 
+
+    if cv2.waitKey(100) & 0xFF == ord('q'):
+
+        break
+
+ 
+
+cap.release()
+
+cv2.destroyAllWindows()
+
+7. Capture Video Using Webcam
+
+import cv2
+
+ 
+
+cap = cv2.VideoCapture(0)
+
+ 
+
+while True:
+
+    ret, frame = cap.read()
+
+ 
+
+    if not ret:
+
+        break
+
+ 
+
+    cv2.imshow('Webcam Video', frame)
+
+ 
+
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+
+        break
+
+ 
+
+cap.release()
+
+cv2.destroyAllWindows()
+
+8. Image Scaling – Bigger and Smaller
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+ 
+
+bigger = cv2.resize(image, None, fx=2, fy=2)
+
+smaller = cv2.resize(image, None, fx=0.5, fy=0.5)
+
+ 
+
+cv2.imshow('Original Image', image)
+
+cv2.imshow('Bigger Image', bigger)
+
+cv2.imshow('Smaller Image', smaller)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+9. Image Rotation – Clockwise and Counterclockwise
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+ 
+
+clockwise = cv2.rotate(image, cv2.ROTATE_90_CLOCKWISE)
+
+counterclockwise = cv2.rotate(image, cv2.ROTATE_90_COUNTERCLOCKWISE)
+
+ 
+
+cv2.imshow('Clockwise Rotation', clockwise)
+
+cv2.imshow('Counterclockwise Rotation', counterclockwise)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+10. Moving an Image
+
+import cv2
+
+import numpy as np
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+rows, cols = image.shape[:2]
+
+ 
+
+M = np.float32([[1, 0, 100], [0, 1, 50]])
+
+result = cv2.warpAffine(image, M, (cols, rows))
+
+ 
+
+cv2.imshow('Original Image', image)
+
+cv2.imshow('Moved Image', result)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+11. Affine Transformation
+
+import cv2
+
+import numpy as np
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+rows, cols = image.shape[:2]
+
+ 
+
+src = np.float32([[50, 50], [200, 50], [50, 200]])
+
+dst = np.float32([[10, 100], [200, 50], [100, 250]])
+
+ 
+
+M = cv2.getAffineTransform(src, dst)
+
+result = cv2.warpAffine(image, M, (cols, rows))
+
+ 
+
+cv2.imshow('Affine Transformation', result)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+12. Perspective Transformation
+
+import cv2
+
+import numpy as np
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+height, width = image.shape[:2]
+
+ 
+
+src = np.float32([
+
+    [0, 0],
+
+    [width - 1, 0],
+
+    [0, height - 1],
+
+    [width - 1, height - 1]
+
+])
+
+ 
+
+dst = np.float32([
+
+    [0, 0],
+
+    [width - 1, 0],
+
+    [int(0.2 * width), height - 1],
+
+    [int(0.8 * width), height - 1]
+
+])
+
+ 
+
+M = cv2.getPerspectiveTransform(src, dst)
+
+result = cv2.warpPerspective(image, M, (width, height))
+
+ 
+
+cv2.imshow('Perspective Transformation', result)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+13. Perspective Transformation on Video
+
+import cv2
+
+import numpy as np
+
+ 
+
+cap = cv2.VideoCapture(0)
+
+ 
+
+while True:
+
+    ret, frame = cap.read()
+
+ 
+
+    if not ret:
+
+        break
+
+ 
+
+    height, width = frame.shape[:2]
+
+ 
+
+    src = np.float32([
+
+        [0, 0],
+
+        [width - 1, 0],
+
+        [0, height - 1],
+
+        [width - 1, height - 1]
+
+    ])
+
+ 
+
+    dst = np.float32([
+
+        [50, 50],
+
+        [width - 50, 50],
+
+        [0, height - 1],
+
+        [width - 1, height - 1]
+
+    ])
+
+ 
+
+    M = cv2.getPerspectiveTransform(src, dst)
+
+    result = cv2.warpPerspective(frame, M, (width, height))
+
+ 
+
+    cv2.imshow('Perspective Video', result)
+
+ 
+
+    if cv2.waitKey(1) & 0xFF == ord('q'):
+
+        break
+
+ 
+
+cap.release()
+
+cv2.destroyAllWindows()
+
+14. Homography Matrix
+
+import cv2
+
+import numpy as np
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+height, width = image.shape[:2]
+
+ 
+
+src = np.float32([
+
+    [0, 0],
+
+    [width - 1, 0],
+
+    [0, height - 1],
+
+    [width - 1, height - 1]
+
+])
+
+ 
+
+dst = np.float32([
+
+    [50, 50],
+
+    [width - 50, 50],
+
+    [50, height - 50],
+
+    [width - 50, height - 50]
+
+])
+
+ 
+
+H, status = cv2.findHomography(src, dst)
+
+ 
+
+result = cv2.warpPerspective(image, H, (width, height))
+
+ 
+
+cv2.imshow('Homography Transformation', result)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+15. Direct Linear Transformation (DLT)
+
+import cv2
+
+import numpy as np
+
+ 
+
+src = np.float32([
+
+    [0, 0],
+
+    [300, 0],
+
+    [0, 300],
+
+    [300, 300]
+
+])
+
+ 
+
+dst = np.float32([
+
+    [50, 50],
+
+    [250, 30],
+
+    [30, 250],
+
+    [270, 270]
+
+])
+
+ 
+
+H, status = cv2.findHomography(src, dst, 0)
+
+ 
+
+print('Homography Matrix:')
+
+print(H)
+
+16. Canny Edge Detection
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)
+
+ 
+
+edges = cv2.Canny(gray, 50, 150)
+
+ 
+
+cv2.imshow('Canny Edge Detection', edges)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+17. Sobel X Edge Detection
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png', 0)
+
+ 
+
+sobel_x = cv2.Sobel(image, cv2.CV_64F, 1, 0, ksize=3)
+
+result = cv2.convertScaleAbs(sobel_x)
+
+ 
+
+cv2.imshow('Sobel X', result)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+18. Sobel Y Edge Detection
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png', 0)
+
+ 
+
+sobel_y = cv2.Sobel(image, cv2.CV_64F, 0, 1, ksize=3)
+
+result = cv2.convertScaleAbs(sobel_y)
+
+ 
+
+cv2.imshow('Sobel Y', result)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+19. Sobel XY Edge Detection
+
+import cv2
+
+ 
+
+image = cv2.imread('Picture1.png', 0)
+
+ 
+
+sobel_x = cv2.Sobel(image, cv2.CV_64F, 1, 0, ksize=3)
+
+sobel_y = cv2.Sobel(image, cv2.CV_64F, 0, 1, ksize=3)
+
+ 
+
+abs_x = cv2.convertScaleAbs(sobel_x)
+
+abs_y = cv2.convertScaleAbs(sobel_y)
+
+ 
+
+result = cv2.addWeighted(abs_x, 0.5, abs_y, 0.5, 0)
+
+ 
+
+cv2.imshow('Sobel XY', result)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
+
+20. Image Sharpening Using Laplacian Mask
+
+import cv2
+
+import numpy as np
+
+ 
+
+image = cv2.imread('Picture1.png')
+
+ 
+
+kernel = np.array([
+
+    [0, 1, 0],
+
+    [1, -4, 1],
+
+    [0, 1, 0]
+
+])
+
+ 
+
+laplacian = cv2.filter2D(image, -1, kernel)
+
+sharpened = cv2.subtract(image, laplacian)
+
+ 
+
+cv2.imshow('Original Image', image)
+
+cv2.imshow('Sharpened Image', sharpened)
+
+ 
+
+cv2.waitKey(0)
+
+cv2.destroyAllWindows()
